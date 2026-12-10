@@ -230,8 +230,24 @@
                 border:1px solid var(--ge2);
                 box-shadow:0 3px 6px var(--ge1-88), 0 6px 12px var(--ge1-66);
             }
+            
             #box-gmo-pros:hover > h2,#box-gmo-pros:hover > h1,#box-gmo-pros:focus > h2,#box-gmo-pros:focus > h1{
                 color:var(--ge3); /*45e6b0*/
+            }
+
+            #box-gmo-sources{
+                background-color:var(--yl1-55); 
+                border:1px solid var(--yl2);
+                grid-row:1 / 3;
+                grid-column:5 / 7;
+            }
+            #box-gmo-sources:hover,#box-gmo-sources:focus{
+                background-color:var(--yl2-aa); 
+                border:1px solid var(--yl2);
+                box-shadow:0 3px 6px var(--yl1-88), 0 6px 12px var(--yl1-66);
+            }
+            #box-gmo-sources:hover > h2,#box-gmo-sources:hover > h1,#box-gmo-sources:focus > h2,#box-gmo-sources:focus > h1{
+                color:var(--yl3);
             }
             #box-gmo-cons-ethics{
                 background-color:var(--rd1-55); 
@@ -365,10 +381,41 @@
             <p class="p-medium">This is a placeholder for future writing&#x2014;a rough draft / planning on what I will do.</p>
             <button class="close-btn" id="close-placeholder"><p class="p-sm">Close</p></button>
         </dialog>
+        <dialog id="sources-modal" class="kewl-dialog">
+            <h2>Sources 📜</h2>
+            <p class="p-medium">some text u can display here</p>
+            <button class="close-btn" id="close-sources"><p class="p-sm">Close</p></button>
+        </dialog>
+        <dialog id="about-modal" class="kewl-dialog">
+            <h2>About GMOs &#x1F9EC;</h2>
+            <p class="p-medium">some text u can display here</p>
+            <button class="close-btn" id="close-about"><p class="p-sm">Close</p></button>
+        </dialog>
+        <dialog id="pros-modal" class="kewl-dialog">
+            <h2>Benefits 💡🏥</h2>
+            <p class="p-medium">some text u can display here</p>
+            <button class="close-btn" id="close-pros"><p class="p-sm">Close</p></button>
+        </dialog>
+        <dialog id="uses-med-modal" class="kewl-dialog">
+            <h2>Uses in Medicine 🏥</h2>
+            <p class="p-medium">some text u can display here</p>
+            <button class="close-btn" id="close-uses-med"><p class="p-sm">Close</p></button>
+        </dialog>
+        <dialog id="cons-ethics-modal" class="kewl-dialog">
+            <h2>Cons and Ethical Considerations 🚫🙅</h2>
+            <p class="p-medium">some text u can display here</p>
+            <button class="close-btn" id="close-cons-ethics"><p class="p-sm">Close</p></button>
+        </dialog>
+        
         <div id="the-grid">
             <button class="kewl-box" id="box-gmo-hero">
                 <h1 style="margin-top:0px; margin-bottom:0px;">GMOs in Medicine &#x1F48A;</h1>
                 <p>FunnyTurkey839830 &#x2022; An Honors Project</p>
+            </button>
+            <button class="kewl-box" id="box-gmo-sources">
+                <h2 style="margin-top:0px; margin-bottom:0px;">Sources 📜</h1>
+                <p>Look at our sources!</p>
+                <p class="arrow">&rarr;</p>
             </button>
             <button class="kewl-box" id="box-gmo-about">
                 <h2 class="h2-big">About GMOs &#x1F9EC;</h2><br>
@@ -399,12 +446,22 @@
         <script>
             let pM = document.getElementById("placeholder-modal"),
                 closePM = document.getElementById("close-placeholder"),
-                gI = ["about","pros","uses-med","cons-ethics"].map(i=>document.getElementById("box-gmo-"+i)),
+                En = ["about","pros","uses-med","cons-ethics","sources"],
+                gI = En.map(i=>document.getElementById("box-gmo-"+i)),
+                gD = En.map(i=>document.getElementById(i+"-modal")),
+                cD = En.map(i=>document.getElementById("close-"+i)),
                 hero=document.getElementById("box-gmo-hero");
-            closePM.addEventListener("click",i=>pM.close())
-            pM.addEventListener("close",i=>document.activeElement.blur())
-            gI.map(i=>i.addEventListener("click",e=>{
-                pM.showModal();
+            closePM.addEventListener("click",e=>pM.close())
+            pM.addEventListener("close",e=>document.activeElement.blur())
+            gD.map(i=>i.addEventListener("close",e=>document.activeElement.blur()));
+            gI.map((x,i)=>x.addEventListener("click",e=>{
+                let f = gD[i];
+                f.showModal();
+                document.activeElement.blur();
+            }));
+            cD.map((x,i)=>x.addEventListener("click",e=>{
+                let f = gD[i];
+                f.close();
                 document.activeElement.blur();
             }));
             let g = !1;
