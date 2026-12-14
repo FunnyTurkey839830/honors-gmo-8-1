@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>fih</title>
-        <meta name="description" content="hi">
+        <title>GMOs in Medicine</title>
+        <meta name="description" content="This website describes how GMOs in medicine work (like CRISPR-Cas9), their pros, and their cons. Created as a Science Honors Project (8th Grade)">
         <style>
             html{
                 scroll-behavior:smooth;
@@ -101,6 +101,29 @@
                 justify-content:center;
                 text-align:center;
                 overflow:hidden;
+            }
+            a{
+                color:var(--cy3);
+                background-color:#0000;
+                transition:background-color 0.5s;
+
+            }
+            a:visited{
+                color:#a6f;
+                background-color:#0000;
+                transition:background-color 0.5s;
+            }
+            a:hover, a:focus{
+                background-color:var(--cy1-88);
+            }
+            a:visited:hover, a:visited:focus{
+                background-color:#502cb088;
+            }
+            a:active{
+                background-color:var(--cy1);
+            }
+            a:visited:active{
+                background-color:#502cb0
             }
             p{
                 color:#ccd;
@@ -213,16 +236,12 @@
                 opacity:1;
             }
             #box-gmo-hero{
-                grid-row:1 / 2;
-                grid-column:1 / 5;
+                grid-row:2 / 7;
+                grid-column:5 / 7;
             }
             #box-gmo-about{
                 grid-row:2 / 4;
                 grid-column:1 / 5;
-            }
-            #box-gmo-uses-med{
-                grid-row:3 / 6;
-                grid-column:5 / 7;
             }
             #box-gmo-pros{
                 background-color:var(--ge1-55); 
@@ -243,8 +262,8 @@
             #box-gmo-sources{
                 background-color:var(--yl1-55); 
                 border:1px solid var(--yl2);
-                grid-row:1 / 3;
-                grid-column:5 / 7;
+                grid-row:1 / 2;
+                grid-column:1 / 7;
             }
             #box-gmo-sources:hover,#box-gmo-sources:focus{
                 background-color:var(--yl2-aa); 
@@ -290,7 +309,7 @@
             .p-big{
                 font-size:30px;
             }
-            .p-medium{
+            .p-med{
                 font-size:24px;
             }
             .p-sm{
@@ -311,7 +330,8 @@
             }
             dialog .close-btn{
                 position:absolute;
-                bottom:5%;
+                top:2%;
+                right:3%;
                 padding:0;
             }
             .no-expand{
@@ -338,6 +358,7 @@
             .dialog-div{
                 height:80%;
                 overflow-y:scroll;
+                display:grid; place-items: center;
             }
             #scroll-indicator{
                 animation-name:bob;
@@ -411,26 +432,14 @@
                 background-color:var(--cy2);
             }
             @keyframes scroll-fade {
-                0%{
-                    opacity:0%;
-                }
-                10%{
-                    opacity:100%;
-                }
-                90%{
-                    opacity:100%;
-                }
-                100%{
-                    opacity:0%;
-                }
+                from{opacity:0;transform:translate(0,100px)}to{opacity:1;transform:translate(0,0)}
             }
             .scroll-anim{
-                animation:scroll-fade ease-out both;
-                animation-timeline:view();
-            }
-            .scroll-anim > *{
-                animation:scroll-fade ease-out both;
-                animation-timeline:view();
+                timeline-trigger-name: --t;
+                timeline-trigger-source:view();
+                animation:scroll-fade 1s ease-out both;
+                animation-trigger:--t play-forwards play-backwards;
+                max-width:90%;
             }
         </style>
     </head>
@@ -445,88 +454,146 @@
             <h1 class="h1-big">GMOs in Medicine</h1>
             <p class="p-big">FunnyTurkey839830 &#x2022; An Honors Project (Rough Draft)</p>
             <div class="no-expand" width="600">
-                <p class="p-medium" id="intro-desc">GMOs (<b>G</b>enetically <b>m</b>odified <b>o</b>rganisms) are organisms that have had their genes modified to produce a certain result. This website will delve into the processes of gene editing, its use cases, the benefits, the negatives, and the ethical arguments against it.</p>
-                <p class="p-medium cyan">Click on a box to show a dialog: it will display its information.</p>
+                <p class="p-med" id="intro-desc">GMOs (<b>G</b>enetically <b>m</b>odified <b>o</b>rganisms) are organisms that have had their genes modified to produce a certain result. This website will delve into the processes of gene editing, its use cases, the benefits, the negatives, and the ethical arguments against it.</p>
+                <p class="p-med cyan">Click on a box to show a dialog: it will display its information.</p>
                 <strong class="p-big red">&#x26A0; Warning: zooming in too much may ruin how it looks.</strong>
             </div>
         </div>
         <dialog id="placeholder-modal" class="kewl-dialog">
-            <h2>Placeholder &#x2022; Rough Draft / Planning</h2>
-            <p class="p-medium">This is a placeholder for future writing&#x2014;a rough draft / planning on what I will do.</p>
+            <h2>Congrats!! 🎉</h2>
+            <div class="dialog-div">
+                <section class="scroll-anim">
+                    <div class="dtext-i" style="float:left;">
+                        <img src="https://funnyturkey839830.github.io/honors-gmo-8-1/assets/image_unlock_Big.png" style="width:90%;height:auto;image-rendering:pixelated;">
+                    </div>
+                    <div class="dtext-c">
+                        <h3 class="h2-small">SUPER SECRET MENU!</h3>
+                        
+                        <p class="p-big">You've found my super secret menu... shh... don't tell anyone!!!<br><br>My most darkest secret:... (scroll)</p>
+                    </div>
+                </section><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+                <section class="scroll-anim">
+                    <div class="dtext-c">
+                        <p class="p-big">I procrastinated until Sunday to do the work, and now I'm writing this 30 minutes before the deadline 😆<br><br>Anyway, you can change the cyan theme to any hue you want. Have fun!! :D</p>
+                        <label for="hue-slider">Hue</label><br><input type="range" min="0" max="1530" value="765" id="hue-slider"></input><br><span id="hue-indicator">180</span>
+                        <br>
+                        <canvas id="display-colour" width="100" height="100"></canvas>
+                        <br>
+                        <button id="reset-colors">Reset Colors = must reload (too little time to put)</button>
+                    </div>
+                </section>
+            </div>
             <button class="close-btn" id="close-placeholder"><p class="p-sm">Close</p></button>
         </dialog>
         <dialog id="sources-modal" class="kewl-dialog">
             <h2>Sources &#x1F4DC;</h2><br>
-            <div class="dialog-div">some text u can display here</div>
+            <div class="dialog-div">
+                <section class="scroll-anim">
+                    <div class="dtext-i" style="float:left;">
+                        <img src="https://funnyturkey839830.github.io/honors-gmo-8-1/assets/image_paper_Big.png" style="width:90%;height:auto;image-rendering:pixelated;">
+                    </div>
+                    <div class="dtext-c">
+                        <h3 class="h2-small">Sources!</h3>
+                        
+                        <p class="p-big">
+                            1. Ansori, Arif NM, et al. “Application of CRISPR-Cas9 Genome Editing Technology in Various Fields: A Review.” Narra J, vol. 3, no. 2, Aug. 2023, pp. e184–84, <a href="https://doi.org/10.52225/narra.v3i2.184">https://doi.org/10.52225/narra.v3i2.184</a>. Accessed 30 Sept. 2026. 
+                            <br><br>
+                            2. "First-in-Human Trial of CRISPR Gene Therapy for HIV | EATG." EATG, 2024, <a href="https://www.eatg.org/hiv-news/first-in-human-trial-of-crispr-gene-therapy-for-hiv/">https://www.eatg.org/hiv-news/first-in-human-trial-of-crispr-gene-therapy-for-hiv/</a>. Accessed 28 Oct. 2026.
+                            <br><br>
+                            3. National Human Genome Research Institute. “What Are the Ethical Concerns of Genome Editing?” National Human Genome Research Institute, National Institutes of Health, 3 Aug. 2017, <a href="https://www.genome.gov/about-genomics/policy-issues/Genome-Editing/ethical-concerns">https://www.genome.gov/about-genomics/policy-issues/Genome-Editing/ethical-concerns</a>. Accessed 30 Sept. 2026.
+                        </p>
+                    </div>
+                </section><br><br><br>
+                <p>There might just be a super super secret menu waiting for you somewhere... Hint: Click where nothing happens | 4<sup>2</sup></p>
+            </div>
             <button class="close-btn" id="close-sources"><p class="p-sm">Close</p></button>
         </dialog>
         <dialog id="about-modal" class="kewl-dialog">
             <h2>About GMOs &#x1F9EC;</h2><br>
-            <div class="dialog-div"><br>
+            <div class="dialog-div" style="display:grid; place-items: center;"><br>
                 <section class="scroll-anim">
                     <div class="dtext-i" style="float:left;">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDwz6cZYSotts8ke_iuRDobOpZRbpRSamSmavfUhJltg&s=10" style="width:fit-content;">
+                        <img src="https://funnyturkey839830.github.io/honors-gmo-8-1/assets/image_cutDNA_Big.png" style="width:90%;height:auto;image-rendering:pixelated;">
                     </div>
                     <div class="dtext-c">
                         <h3 class="h2-small">What Is CRISPR-Cas9?</h3>
                         
-                        <p class="p-big">CRISPR-Cas9 is a gene-editing tool used by doctors to cleave certain genes. It works by editing a Cas-9 enzyme and inserting the sequence of DNA to delete. In the host, it repeatedly cleaves the certain sequence of DNA until an imperfect repair happens. CRISPR-Cas9 will not be able to read the new DNA, and the sequence is damaged.</p>
+                        <p class="p-big">CRISPR-Cas9 is a gene-editing tool used by doctors to cleave certain genes. It works by editing a Cas9 enzyme and inserting the sequence of DNA to recognise. In the host, the guide RNA inside guides it toward that chosen sequence. It repeatedly cleaves the certain sequence of DNA, like molecular scissors, until an imperfect repair happens. As a result, the DNA cannot function anymore and CRISPR-Cas9 will not be able to read the new DNA.<sup>[1]</sup></p>
                     </div>
-                    
                 </section>
             </div>
             <button class="close-btn" id="close-about"><p class="p-sm">Close</p></button>
         </dialog>
         <dialog id="pros-modal" class="kewl-dialog">
             <h2>Benefits &#x1F4A1;&#x1F3E5;</h2><br>
-            <div class="dialog-div">some text u can display here</div>
-            <button class="close-btn" id="close-pros"><p class="p-sm">Close</p></button>
-        </dialog>
-        <dialog id="uses-med-modal" class="kewl-dialog">
-            <h2>Uses in Medicine &#x1F3E5;</h2><br>
-            <div class="dialog-div"><br>
+            <div class="dialog-div" style="display:grid; place-items: center;">
                 <section class="scroll-anim">
-                    <h3 class="h2-small">What Is CRISPR-Cas9?</h3>
-                    <p class="p-big">CRISPR-Cas9 is a gene-editing tool used by doctors to cleave certain genes.</p>
+                    <div class="dtext-i" style="float:left;">
+                        <img src="https://funnyturkey839830.github.io/honors-gmo-8-1/assets/image_virusWithX_Big.png" style="width:90%;height:auto;image-rendering:pixelated;">
+                    </div>
+                    <div class="dtext-c">
+                        <h3 class="h2-small">The Benefits of Using CRISPR-Cas9</h3>
+                        
+                        <p class="p-big">CRISPR-Cas9 is viewed by many scientists and researchers as helpful tools to research genetic diseases like Huntington's or cystic fibrosis. With CRISPR-Cas9, scientists can both hypothesise and test gene modifications, discovering new possibilities and contributing to the knowledge of genetic diseases. Furthermore, CRISPR is planning to be used as a way to treat these diseases, along with retroviruses, like HIV (where the first in-human trial with gene editing is being done<sup>[2]</sup>), paving the way to a permanent, one-time cure instead of pills taken for a lifelong duration. These may expand into new therapies to treat what may currently be considered "uncurable" and help many individuals with these diseases.</p>
+                    </div>
+                    
                 </section>
             </div>
-            <button class="close-btn" id="close-uses-med"><p class="p-sm">Close</p></button>
+            <button class="close-btn" id="close-pros"><p class="p-sm">Close</p></button>
         </dialog>
         <dialog id="cons-ethics-modal" class="kewl-dialog">
             <h2>Cons and Ethical Considerations &#x1F6AB;&#x1F645;</h2><br>
-            <div class="dialog-div">some text u can display here</div>
+            <div class="dialog-div">
+                <section class="scroll-anim">
+                    <div class="dtext-c">
+                        <h3 class="h2-small">The Negatives of CRISPR-Cas9 Gene Editing</h3>
+                        
+                        <p class="p-big">Even though CRISPR-Cas9 can be helpful, it may be unreliable in some treatments. CRISPR-Cas9 uses a cleaving tool but relies on the one of the cell's repair attempts to be imperfect<sup>[1]</sup>, creating unexpected mutations. Over time, this can cause genetic mutation in those sites and can harm rather than help. Furthermore, people may use CRISPR-Cas9 to create "designer babies"&#x2014;babies edited purely for looks&#x2014;which may delay treatment for those who need it.</p>
+                    </div>
+                    <p class="p-med">Scroll down to view the section "The Ethical Considerations Surrounding Gene Editing"</p>
+                </section>
+                
+                <section class="scroll-anim">
+                    <p class="p-med">Scroll up to view the section "The Negatives of CRISPR-Cas9 Gene Editing"</p>
+                    <div class="dtext-i" style="float:left;">
+                        <img src="https://funnyturkey839830.github.io/honors-gmo-8-1/assets/image_noGMO_Big.png" style="width:90%;height:auto;image-rendering:pixelated;">
+                    </div>
+                    <div class="dtext-c">
+                        <h3 class="h2-small">The Ethical Considerations Surrounding Gene Editing</h3>
+                        
+                        <p class="p-big">Many people with more moral perspectives on nature think of gene editing as a way to cheat nature and have advocated against it. Even though funding for germline editing embryos is restricted, this could be lobbied by a powerful company and change. Additionally, concerns have arised over the availability of this technology. Some state it may only be for the wealthy and, if taken too far, may form a hierarchy of people based on genome quality, creating a ranking system where bullying could thrive. <br><br>
+                        As mentioned before, enhancements purely for looks have been of concern for many, even in therapeutic use, and are concerned it will "start us on a slippery slope to using it for [...] enhancement purposes,"<sup>[3]</sup> which many view morally wrong or controversial and, to repeat, may cause delays to people who need it; others state that, when germline editing is proved safe to use and effective, it should be used to treat diseases.<sup>[3]</sup></p>
+                    </div>
+                    <p class="p-med">Scroll up to view the section "The Negatives of CRISPR-Cas9 Gene Editing"</p>
+                </section>
+            </div>
             <button class="close-btn" id="close-cons-ethics"><p class="p-sm">Close</p></button>
         </dialog>
         
         <div id="the-grid">
             <button class="kewl-box" id="box-gmo-hero">
                 <h1 style="margin-top:0px; margin-bottom:0px;">GMOs in Medicine &#x1F48A;</h1>
-                <p>FunnyTurkey839830 &#x2022; An Honors Project</p>
+                <p class="p-med">FunnyTurkey839830 &#x2022; An Honors Project</p>
             </button>
             <button class="kewl-box" id="box-gmo-sources">
                 <h2 style="margin-top:0px; margin-bottom:0px;">Sources &#x1F4DC;</h1>
-                <p>Look at our sources!</p>
-                <p class="arrow">&rarr;</p>
+                <p class="p-sm">Shows how this project sourced its information. Click to see the links!</p>
+                <p class="arrow p-sm">&rarr;</p>
             </button>
             <button class="kewl-box" id="box-gmo-about">
                 <h2 class="h2-big">About GMOs &#x1F9EC;</h2><br>
-                <p>This section describes the technology used to create <b>g</b>enetically <b>m</b>odified <b>o</b>rganisms (<b>GMO</b>s).</p>
-                <p class="arrow">&rarr;</p>
+                <p class="p-med">This section describes the technology used to create <b>g</b>enetically <b>m</b>odified <b>o</b>rganisms (<b>GMO</b>s).</p>
+                <p class="arrow p-med">&rarr;</p>
             </button>
             <button class="kewl-box" id="box-gmo-pros">
                 <h2>Benefits<br>&#x1F4A1;&#x1F3E5;</h2><br>
-                <p>This section describes the benefits of using <b>GMO</b>s in medicine.</p>
-                <p class="arrow">&rarr;</p>
-            </button>
-            <button class="kewl-box" id="box-gmo-uses-med">
-                <h2>Uses in Medicine &#x1F3E5;</h2><br>
-                <p>This section describes how GMOs are used for medicine.</p>
-                <p class="arrow">&rarr;</p>
+                <p class="p-med">This section describes the benefits of using <b>GMO</b>s in medicine and its use cases.</p>
+                <p class="arrow p-med">&rarr;</p>
             </button>
             <button class="kewl-box" id="box-gmo-cons-ethics">
                 <h2 class="h2-small">Cons and Ethical Considerations<br>&#x1F6AB;&#x1F645;</h2><br>
-                <p>This section dives into the consequences of using <b>GMO</b>s and the ethical arguments behind it.</p>
-                <p class="arrow">&rarr;</p>
+                <p class="p-med">This section dives into the consequences of using <b>GMO</b>s and the ethical arguments behind it.</p>
+                <p class="arrow p-med">&rarr;</p>
             </button>
         </div>
         
@@ -537,11 +604,16 @@
         <script>
             let pM = document.getElementById("placeholder-modal"),
                 closePM = document.getElementById("close-placeholder"),
-                En = ["about","pros","uses-med","cons-ethics","sources"],
+                En = ["about","pros","cons-ethics","sources"],
                 gI = En.map(i=>document.getElementById("box-gmo-"+i)),
                 gD = En.map(i=>document.getElementById(i+"-modal")),
                 cD = En.map(i=>document.getElementById("close-"+i)),
-                hero=document.getElementById("box-gmo-hero");
+                He=document.getElementById("box-gmo-hero"),
+                hs = document.getElementById("hue-slider"),
+                Hi = document.getElementById("hue-indicator"),
+                Pc = document.getElementById("display-colour"),
+                Ct = Pc.getContext("2d"),
+                rC = document.getElementById("reset-colors");
             closePM.addEventListener("click",e=>pM.close())
             pM.addEventListener("close",e=>document.activeElement.blur())
             gD.map(i=>i.addEventListener("close",e=>document.activeElement.blur()));
@@ -578,6 +650,153 @@
             f.addEventListener("wheel",e=>{if(e.deltaY>0&&!g)scrollScr(e)})
             document.getElementById("scroll-indicator").addEventListener("click",e=>scrollScr(e))
 //requestAnimationFrame(tick)
+            const intersectionCallback = (entries) => {
+                entries.forEach((entry) => {
+                    let e = entry.target;
+                    if (entry.isIntersecting) {
+                        
+
+                        if (entry.intersectionRatio >= 0) {
+                            console.log("we intersecting lah")
+                            e.animate(
+                                [
+                                    
+                                    {
+                                        transform: `translate(0px,20px)`,
+                                        opacity:0
+                                    },
+                                    {
+                                        transform: `translate(0px,0px)`,
+                                        opacity:1
+                                    },
+                                ],{
+                                duration:1e3,
+                                easing:"ease",
+                                fill:"forwards"
+                            }).onfinish = () => {e};
+                        }
+                    }else{
+                        e.animate(
+                            [
+                                {
+                                    transform: `translate(0px,0px)`,
+                                    opacity:1
+                                },
+                                {
+                                    transform: `translate(0px,20px)`,
+                                    opacity:0
+                                },
+                                
+                            ],{
+                            duration:1e3,
+                            easing:"ease",
+                            fill:"forwards"
+                        }).onfinish = () => {e};
+                    }
+                });
+            };
+            for(let i of document.getElementsByTagName("dialog")){
+                const Ob = new IntersectionObserver(intersectionCallback,{
+                    root: i,
+                    rootMargin: "0px",
+                    scrollMargin: "0px",
+                    threshold: 0.5,
+                })
+                const Ef = Array.from(document.getElementsByClassName("scroll-anim"));
+                console.log(Ef,typeof Ef?.map(i=>Ob.observe(i)))/*?.map(i=>Observer.observe(i))*/
+            }
+            let Sc = 0;
+            
+            /*
+                R:
+                0-60       255 -> 255
+                60-120     255 ->   0
+                120-240      0 ->   0
+                240-300      0 -> 255
+                300-360    255 -> 255
+                G:
+                0-60         0 -> 255
+                60-120     255 ->   0
+                120-240      0 ->   0
+                240-300      0 -> 255
+                300-360    255 ->   0
+
+            */
+            const lerp = (a,b,t) => a+(b-a)*t;
+            const rgbToHue = h => {
+                h = Math.min(360,Math.max(0,h))
+                let r=0,g=0,b=0;
+                if(h===360)h=0;
+                if(h>=300||h<=60){
+                    r = 255;
+                }else if(h>60&&h<120){
+                    r = lerp(255,0,(h- 60)/60)
+                }else if(h>240&&h<300){
+                    r = lerp(0,255,(h-240)/60)
+                }else r=0;
+                if(h>=60&&h<=180){
+                    g = 255;
+                }else if(h>180&&h<240){
+                    g = lerp(255,0,(h-180)/60)
+                }else if(h>0&&h<60){
+                    g = lerp(0,255,h/60)
+                }else g=0;
+                if(h>=180&&h<=300){
+                    b = 255;
+                }else if(h>300&&h<360){
+                    b = lerp(255,0,(h-300)/60)
+                }else if(h>120&&h<180){
+                    b = lerp(0,255,(h-120)/60)
+                }else b=0;
+                return [r,g,b].map(i=>Math.min(255,Math.max(0,Math.round(i))))
+            }
+            Ct.fillStyle=`rgba(${rgbToHue(Number(hs.value)*4/17).join()})`;
+            Ct.fillRect(-5,-5,110,110);
+            He.addEventListener("click",e=>{
+                Sc++;
+                if(Sc%16===0){
+                    pM.showModal();
+                }
+            })
+            const cy = {
+                "1":[12,136,136,255],
+                "1-55":[12,136,136,85],
+                "1-66":[12,136,136,102],
+                "1-88":[12,136,136,136],
+                "2":[44,176,176,255],
+                "2-aa":[44,176,176,170],
+                "3":[69,230,230,255],
+            }
+            hs.addEventListener("input",e=>{
+                const root = document.documentElement;
+                const v = Number(hs.value)*4/17;
+                console.log(rgbToHue(v));
+                Hi.textContent=`${Math.round(v*10)/10}`;
+                const Eh = rgbToHue(v);
+                Ct.fillStyle=`rgba(${Eh.join()})`;
+                Ct.fillRect(-5,-5,110,110);
+                const En = Eh.map(i=>i/255);
+                
+                const cc = {
+
+                }
+                for(let i in cy){
+                    let aa = [lerp(cy[i][0],cy[i][1],En[0]),lerp(cy[i][0],cy[i][1],En[1]),lerp(cy[i][0],cy[i][1],En[2]),cy[i][3]].map(i=>Math.round(i));
+                    console.log(aa,aa.join(","))
+                    cc[i] = aa
+                    root.style.setProperty("--cy"+i,`rgba(${aa.join(",")})`)
+                }
+                
+            })
+            /*
+                --cy1:#0c8888;
+                --cy1-55:#0c888855;
+                --cy1-66:#0c888866;
+                --cy1-88:#0c888888;
+                --cy2:#2cb08d;
+                --cy2-aa:#2cb08daa;
+                --cy3:#45e6b0;
+            */
         </script>
     </body>
 </html>
